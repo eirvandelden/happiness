@@ -1,0 +1,3 @@
+## Round 1 — 2026-12-07T15:20:11Z — ee30b54
+
+Nothing found. Checked: the caller passes only `merge_method`, the one `workflow_call` input of appkit `@7`, with a valid value. Caller permissions (`contents: write`, `pull-requests: write`) cover the `gh pr merge --auto` step. All Proof checks that can run before merge pass: the `uses` reference prints, yamllint shows only the accepted `document-start` warning, `allow_auto_merge` is `true`, and protection lists the six required checks with strict on. The six names match `ci.yml` (`ci / *` from the reusable call, `i18n normalized`), which runs on every pull request. Merge commits are allowed. No Ruby, no tests changed. The real Dependabot run stays unproven until after merge, as the plan records.
