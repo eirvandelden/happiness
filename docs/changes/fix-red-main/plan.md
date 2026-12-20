@@ -34,7 +34,7 @@ Every job of the CI workflow passes on the pull request of this change, and on `
 ## In scope
 
 1. Update Brakeman from 8.1.0 to 8.1.1, the latest release, so `bin/brakeman --no-pager` exits 0.
-2. Update the eight vulnerable gems to their first safe versions within their current major, so `bin/bundler-audit` reports no vulnerabilities.
+2. Update the eight vulnerable gems, and `jwt` (advisory GHSA-gp6v-qjfx-hrxc, published after this plan: 3.3.0 to 3.3.2, needs `>= 3.3.1`), to their first safe versions within their current major, so `bin/bundler-audit` reports no vulnerabilities.
 3. Make Capybara's browser reset work on Chrome 158 and later with a small, test-only patch in `test/application_system_test_case.rb`, next to the existing Capybara patch, until Capybara releases its fix.
 4. A system test that proves the reset still clears cookies and local storage.
 
@@ -180,7 +180,8 @@ No queries. Per browser reset on Chrome 158 and later: one JavaScript call to cl
 - The Capybara fix is a test-only patch, not a git-sourced Capybara, so the change needs no dependency approval and keeps released gems.
 - The patch lives inline in `test/application_system_test_case.rb`, not in `test/helpers/`: `test_helper.rb` loads `test/helpers/*.rb` into every test, unit tests included, and only system tests need the patch. There is no `test/support/` folder.
 - `net-ssh` and `puma` update with `--patch --strict`: net-ssh to 7.3.10, puma to 8.0.5, which meets every puma advisory (`~> 8.0.4`, `>= 8.0.3`) without the 8.1 and 8.2 minor releases. For net-ssh a plain conservative update picks 8.3.0, a major upgrade that also moves Kamal from 2.12.0 to 2.13.0; for puma it picks 8.2.0. Verified in a scratch copy: with `--patch --strict` only the nine named gems move and Kamal stays at 2.12.0.
-- The gems update with `bundle lock --update <gems> --conservative`, which leaves their dependencies alone. Verified in a scratch copy of the lockfile: bundler-audit then reports "No vulnerabilities found". Resulting versions: action_text-trix 2.1.21, addressable 2.10.0, brakeman 8.1.1, crass 1.0.10, net-ssh 7.3.10, puma 8.0.5, rack 3.2.9, websocket-driver 0.9.2, websocket-extensions 0.3.0.
+- The gems update with `bundle lock --update <gems> --conservative`, which leaves their dependencies alone. Verified in a scratch copy of the lockfile: bundler-audit then reports "No vulnerabilities found". Resulting versions: action_text-trix 2.1.21, addressable 2.10.0, brakeman 8.1.1, crass 1.0.10, jwt 3.3.2 (`--patch --strict`), net-ssh 7.3.10, puma 8.0.5, rack 3.2.9, websocket-driver 0.9.2, websocket-extensions 0.3.0.
+- Bundler adds the local platform `arm64-darwin-24` to `Gemfile.lock` on every run, and the evidence script fails a run whose inputs change, so the platform line stays in the lockfile.
 - Three commits, one logical change each: the Brakeman update, the security updates, the Capybara patch with its test.
 
 ## Integration points
@@ -200,7 +201,7 @@ No queries. Per browser reset on Chrome 158 and later: one JavaScript call to cl
 1. Write `test/system/browser_reset_test.rb`. Run `bin/rails test test/system/browser_reset_test.rb`. Watch both tests error with `InvalidArgumentError: invalid argument: * is not a valid URL`.
 2. Add the patch to `test/application_system_test_case.rb`. Run the new test file; it passes. Run `bin/rails test:system`; 0 errors. Commit (`Clear Chrome 158 browser storage without the wildcard origin` or similar).
 3. Run `bundle lock --update brakeman --conservative`. Run `bin/brakeman --no-pager`; exit 0. Commit.
-4. Run `bundle lock --update action_text-trix addressable crass rack websocket-driver websocket-extensions --conservative`, then `bundle lock --update net-ssh puma --patch --strict --conservative`. Check that `git diff Gemfile.lock` moves only the nine gems (and Bundler's own checksum line if local Bundler writes it); Kamal must stay 2.12.0. Run `bin/bundler-audit`; "No vulnerabilities found". Run `bi` if the local gems are missing. Commit.
+4. Run `bundle lock --update action_text-trix addressable crass rack websocket-driver websocket-extensions --conservative`, then `bundle lock --update net-ssh puma jwt --patch --strict --conservative`. Check that `git diff Gemfile.lock` moves only the ten gems (and Bundler's own checksum line if local Bundler writes it); Kamal must stay 2.12.0. Run `bin/bundler-audit`; "No vulnerabilities found". Run `bi` if the local gems are missing. Commit.
 5. Run every CI check locally: `bin/rubocop`, `bin/importmap audit`, `bin/rails db:test:prepare test`, `npm test`, `bin/rails test:system`, `bin/brakeman --no-pager`, `bin/bundler-audit`, `bundle exec ruby ./bin/check_i18n_normalized`.
 6. Push the branch and confirm every CI job passes on the pull request.
 
