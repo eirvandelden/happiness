@@ -37,6 +37,7 @@ Every job of the CI workflow passes on the pull request of this change, and on `
 2. Update the eight vulnerable gems, and `jwt` (advisory GHSA-gp6v-qjfx-hrxc, published after this plan: 3.3.0 to 3.3.2, needs `>= 3.3.1`), to their first safe versions within their current major, so `bin/bundler-audit` reports no vulnerabilities.
 3. Make Capybara's browser reset work on Chrome 158 and later with a small, test-only patch in `test/application_system_test_case.rb`, next to the existing Capybara patch, until Capybara releases its fix.
 4. A system test that proves the reset still clears cookies and local storage.
+5. Update Ruby from 4.0.9 to 4.0.10 in `.ruby-version` and `ARG RUBY_VERSION` in the `Dockerfile`, in its own commit. Brakeman 8.1.1 warns that Ruby 4.0.9 has a critical remote code execution vulnerability (CVE-2026-132825), found during implementation.
 
 ## Out of scope
 
@@ -68,6 +69,7 @@ Every job of the CI workflow passes on the pull request of this change, and on `
 - Delivery is autonomous, Codex no: a fresh Claude critic reads the plan — agreed with the coordinator before this plan.
 - Find the cause from the newest failed CI run on main and a local run of the same checks; fix it in the code or the dependencies, never by skipping a test, disabling a linter cop or weakening the workflow — agreed with the coordinator before this plan.
 - Adding, removing or major-upgrading a dependency still needs Etienne's approval — agreed with the coordinator before this plan.
+- Ruby goes from 4.0.9 to 4.0.10 in `.ruby-version` and the `Dockerfile`, in its own commit, using the rv Ruby 4.0.10 already installed — Etienne approved it through the campaign coordinator on 2026-12-20 (rule 13 approval for the `Dockerfile`), after Brakeman 8.1.1 flagged CVE-2026-132825 in Ruby 4.0.9.
 
 ## Open questions
 
@@ -181,7 +183,7 @@ No queries. Per browser reset on Chrome 158 and later: one JavaScript call to cl
 - The patch lives inline in `test/application_system_test_case.rb`, not in `test/helpers/`: `test_helper.rb` loads `test/helpers/*.rb` into every test, unit tests included, and only system tests need the patch. There is no `test/support/` folder.
 - `net-ssh` and `puma` update with `--patch --strict`: net-ssh to 7.3.10, puma to 8.0.5, which meets every puma advisory (`~> 8.0.4`, `>= 8.0.3`) without the 8.1 and 8.2 minor releases. For net-ssh a plain conservative update picks 8.3.0, a major upgrade that also moves Kamal from 2.12.0 to 2.13.0; for puma it picks 8.2.0. Verified in a scratch copy: with `--patch --strict` only the nine named gems move and Kamal stays at 2.12.0.
 - The gems update with `bundle lock --update <gems> --conservative`, which leaves their dependencies alone. Verified in a scratch copy of the lockfile: bundler-audit then reports "No vulnerabilities found". Resulting versions: action_text-trix 2.1.21, addressable 2.10.0, brakeman 8.1.1, crass 1.0.10, jwt 3.3.2 (`--patch --strict`), net-ssh 7.3.10, puma 8.0.5, rack 3.2.9, websocket-driver 0.9.2, websocket-extensions 0.3.0.
-- Bundler adds the local platform `arm64-darwin-24` to `Gemfile.lock` on every run, and the evidence script fails a run whose inputs change, so the platform line stays in the lockfile.
+- `Gemfile.lock` gains the platform `arm64-darwin-24`: the local rv build of Ruby 4.0.10 is `arm64-darwin24`, and Bundler adds the local platform on every run, as `arm64-darwin-23` was added for Ruby 4.0.9.
 - Three commits, one logical change each: the Brakeman update, the security updates, the Capybara patch with its test.
 
 ## Integration points
@@ -195,6 +197,7 @@ No queries. Per browser reset on Chrome 158 and later: one JavaScript call to cl
 - `Gemfile.lock` — brakeman 8.1.1; action_text-trix, addressable, crass, net-ssh, puma, rack, websocket-driver, websocket-extensions to the versions above. No `Gemfile` change.
 - `test/application_system_test_case.rb` — second prepended module for Chrome 158 and later, with a comment that says when to delete it.
 - `test/system/browser_reset_test.rb` — new system test for browser reset isolation.
+- `.ruby-version`, `Dockerfile` — Ruby 4.0.10.
 
 ## Order of work
 
