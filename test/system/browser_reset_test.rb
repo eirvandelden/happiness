@@ -20,4 +20,22 @@ class BrowserResetTest < ApplicationSystemTestCase
 
     assert_nil evaluate_script("localStorage.getItem('probe')")
   end
+
+  test "reset with a dialog open still signs the user out" do
+    system_sign_in_as(users(:user))
+    execute_script("setTimeout(() => confirm('probe'), 0)")
+    wait_for_dialog
+
+    Capybara.reset_sessions!
+    visit edit_preferences_path
+
+    assert_current_path new_session_path
+  end
+
+  private
+
+  def wait_for_dialog
+    Selenium::WebDriver::Wait.new(timeout: 5, ignore: Selenium::WebDriver::Error::NoSuchAlertError)
+      .until { page.driver.browser.switch_to.alert }
+  end
 end
