@@ -1,6 +1,6 @@
 GIT
   remote: https://github.com/eirvandelden/appkit.git
-  revision: 839ca4a7b0d5ca829fa55e1af64fcb067cdf7192
+  revision: 518ff9dd0733286988be3b09d67f39f292ffe42d
   specs:
     appkit (7.0.2)
       importmap-rails (~> 2.2)
