@@ -2,7 +2,7 @@ GIT
   remote: https://github.com/eirvandelden/appkit.git
   revision: 839ca4a7b0d5ca829fa55e1af64fcb067cdf7192
   specs:
-    appkit (0.1.0.pre.git.839ca4a)
+    appkit (7.0.2)
       importmap-rails (~> 2.2)
       okcomputer (~> 1.20)
       railties (~> 8.1)
@@ -12,24 +12,24 @@ GIT
 
 GIT
   remote: https://github.com/eirvandelden/exception_notification-campfire-once.git
-  revision: 2452ef96b3a8a1e5442327662c22a110c9070491
+  revision: 4ed1b580826524abfce6a0c1ab088b8ab20f1c12
   specs:
-    exception_notification-campfire-once (0.1.0.pre.git.2452ef9)
+    exception_notification-campfire-once (0.1.0.pre.git.4ed1b58)
       exception_notification (>= 5.0)
 
 GIT
   remote: https://github.com/eirvandelden/mvpa.css.git
-  revision: 06778c8ea22e0b9464e6af0884773dd25e4f1f55
+  revision: 5be8a4d1f966e2e17d3d9ff440e02363d7468894
   specs:
-    mvpa-css (0.1.0.pre.git.06778c8)
+    mvpa-css (7.0.0)
       railties (>= 6.0)
 
 GIT
   remote: https://github.com/eirvandelden/rubocop-eirvandelden.git
-  revision: f5cca63cc91a6263e8d9be3ecbfd179582976c67
+  revision: 66bb976d41258bb1bbafc407f4c06c2405e47645
   specs:
     rubocop-eirvandelden (1.0.0)
-      rubocop
+      rubocop (~> 1.92)
       rubocop-minitest
       rubocop-obsession
       rubocop-packaging
@@ -581,7 +581,7 @@ CHECKSUMS
   activestorage (8.1.4.1) sha256=0f4e2f114f3584723a80a2c089aacc6170e765a0b2c385c9782e26ed78f05c66
   activesupport (8.1.4.1) sha256=16ac4f341ca65c85a1fcdb8ac73f68891aae9e3c4a6f9c3a27daed8b00017ed7
   addressable (2.10.0) sha256=5e13b9c001adf01dd65ad6e0d2a91d2bc07885c0ff2b83f48cbcd95e08d9de62
-  appkit (0.1.0.pre.git.839ca4a)
+  appkit (7.0.2)
   ast (2.4.3) sha256=954615157c1d6a382bc27d690d973195e79db7f55e9765ac7c481c60bdb4d383
   base64 (0.3.0) sha256=27337aeabad6ffae05c265c450490628ef3ebd4b67be58257393227588f5a97b
   bcrypt (3.1.22) sha256=1f0072e88c2d705d94aff7f2c5cb02eb3f1ec4b8368671e19112527489f29032
@@ -611,7 +611,7 @@ CHECKSUMS
   erubi (1.13.1) sha256=a082103b0885dbc5ecf1172fede897f9ebdb745a4b97a5e8dc63953db1ee4ad9
   et-orbi (1.4.2) sha256=bb555dae668419cb24caa2a293a170e58be6d4df1e017c51f5030bdc133cd20c
   exception_notification (5.0.1) sha256=a9698c8d4670ec50f1714fd14a61a9f83da082d3b5535fd830baf3dc75ba28f9
-  exception_notification-campfire-once (0.1.0.pre.git.2452ef9)
+  exception_notification-campfire-once (0.1.0.pre.git.4ed1b58)
   faker (3.8.0) sha256=c147b308df73a90f27a4fc84f18d4c22ef0ad9c2a64b2b61c86fd0ca71753efc
   ffi (1.17.4-aarch64-linux-gnu) sha256=b208f06f91ffd8f5e1193da3cae3d2ccfc27fc36fba577baf698d26d91c080df
   ffi (1.17.4-aarch64-linux-musl) sha256=9286b7a615f2676245283aef0a0a3b475ae3aae2bb5448baace630bb77b91f39
@@ -654,7 +654,7 @@ CHECKSUMS
   mini_mime (1.1.5) sha256=8681b7e2e4215f2a159f9400b5816d85e9d8c6c6b491e96a12797e798f8bccef
   minitest (6.1.0) sha256=ff373595aa8888631e8a5463986a76b3845346ae6d7fa46e139c1633d418076e
   msgpack (1.8.7) sha256=dfefec761b5f9047e6e8d95d2c7f8af4b3725d984a01942adc533aa819a2df33
-  mvpa-css (0.1.0.pre.git.06778c8)
+  mvpa-css (7.0.0)
   net-imap (0.6.8) sha256=eb30bb62227b64a3af6b518b04b2375113d69f68f15de59b0193b07d98acf6d9
   net-pop (0.1.2) sha256=848b4e982013c15b2f0382792268763b748cce91c9e91e36b0f27ed26420dff3
   net-protocol (0.4.0) sha256=f9f90c8c6f64794a45160bf422177a336db12809de3beeeaa26b88fcd2e8c853
